@@ -105,8 +105,8 @@ final class SekEventPdfExporter
             'markupAllowedPaths' => [Path::join($this->projectDir, 'files'), ...$this->imageProcessor->getReadablePaths($workDir)],
         ]);
 
-        $pdf->setCreator('SE-KulturNetz');
-        $pdf->setAuthor('SE-KulturNetz');
+        $pdf->setCreator('KulturNetz');
+        $pdf->setAuthor('KulturNetz');
         $pdf->setTitle('SE-KulturTage Events');
         $pdf->setSubject('SE-KulturTage Events');
 

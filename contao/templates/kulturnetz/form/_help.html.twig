@@ -18,11 +18,11 @@
 		<h4>Infos & Hilfe</h4>
 		<div class="focus-help nofocus show">
 			{% if help_key == 'host_add' %}
-			<p>Schön, dass Sie ein Veranstalter*innenprofil anlegen und sich am SE-KulturNetz beteiligen möchten!</p>
+			<p>Schön, dass Sie ein Veranstalter*innenprofil anlegen und sich am KulturNetz beteiligen möchten!</p>
 			{% elseif help_key == 'location_add' %}
-			<p>Schön, dass Sie ein Locationprofil anlegen und sich am SE-KulturNetz beteiligen möchten!</p>
+			<p>Schön, dass Sie ein Locationprofil anlegen und sich am KulturNetz beteiligen möchten!</p>
 			{% elseif help_key == 'artist_add' %}
-			<p>Schön, dass Sie ein Künstler*innenprofil anlegen und sich am SE-KulturNetz beteiligen möchten!</p>
+			<p>Schön, dass Sie ein Künstler*innenprofil anlegen und sich am KulturNetz beteiligen möchten!</p>
 			{% elseif help_key == 'sekevent_add' %}
 			<p>Schön, dass Sie ein Event für die SE-KulturTage anlegen möchten!</p>
 			<p>Bitte beachten Sie unsere <a href="{{ terms_url }}" class="event-terms-link" target="_blank">Teilnahmebedingungen</a> und den <a href="{{ terms_url }}#awareness-konsens" class="event-terms-link" target="_blank">Awareness-Konsens</a>.</p>
@@ -35,7 +35,7 @@
 		
 		{% if help_key in ['host_add', 'host_edit'] %}
 		<div class="focus-help name">
-			<p>Der Name Ihrer Institution oder Ihres Vereins steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des SE-KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
+			<p>Der Name Ihrer Institution oder Ihres Vereins steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
 		</div>
 		
 		<div class="focus-help themen">
@@ -51,12 +51,12 @@
 		</div>
 		
 		<div class="focus-help zitat">
-			<p>Wenn Sie möchten, kann Ihr persönliches Veranstalter*innenprofil im SE-KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
+			<p>Wenn Sie möchten, kann Ihr persönliches Veranstalter*innenprofil im KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
 		</div>
 		
 		{% elseif help_key in ['location_add', 'location_edit'] %}
 		<div class="focus-help name">
-			<p>Der Locationname steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des SE-KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
+			<p>Der Locationname steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
 		</div>
 		
 		<div class="focus-help themen">
@@ -77,13 +77,13 @@
 		</div>
 		
 		<div class="focus-help zitat">
-			<p>Wenn Sie möchten, kann Ihr persönliches Locationprofil im SE-KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
+			<p>Wenn Sie möchten, kann Ihr persönliches Locationprofil im KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
 		</div>
 		
 		
 		{% elseif help_key in ['artist_add', 'artist_edit'] %}
 		<div class="focus-help kuenstlername">
-			<p>Der Künstler*innenname steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des SE-KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
+			<p>Der Künstler*innenname steht sowohl auf Ihrem Profil als auch an verschiedenen Stellen des KulturNetz im Vordergrund. Es kann sich hierbei um Ihren Vollnamen, den Namen Ihrer Band oder Ihres Vereins oder eben um Ihren Künstlernamen handeln.</p>
 		</div>
 		
 		<div class="focus-help themen">
@@ -99,7 +99,7 @@
 		</div>
 		
 		<div class="focus-help zitat">
-			<p>Wenn Sie möchten, kann Ihr persönliches Künstler*innenprofil im SE-KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
+			<p>Wenn Sie möchten, kann Ihr persönliches Künstler*innenprofil im KulturNetz mit einem Zitat beginnen. Beginnen Sie z.B. mit "Kultur ist" und fahren Sie dann einfach fort und erzählen uns in einem (kurzen) Satz, was Kultur für Sie bedeutet.</p>
 		</div>
 		
 		
@@ -125,17 +125,17 @@
 		</div>
 		
 		<div class="focus-help artists">
-			<p>In diesem Feld können Sie einen oder mehrere Künstler*innen eingeben. Wenn der/die Künstler*in ein Profil im SE-KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Künstler*innen, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Künstler*innen sind durch Kommas getrennt anzugeben.</p>
+			<p>In diesem Feld können Sie einen oder mehrere Künstler*innen eingeben. Wenn der/die Künstler*in ein Profil im KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Künstler*innen, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Künstler*innen sind durch Kommas getrennt anzugeben.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		
 		<div class="focus-help hosts">
-			<p>In diesem Feld können Sie einen oder mehrere Veranstalter*innen eingeben. Wenn der/die Veranstalter*in ein Profil im SE-KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Veranstalter*innen, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Veranstalter*innen sind durch Kommas getrennt anzugeben.</p>
+			<p>In diesem Feld können Sie einen oder mehrere Veranstalter*innen eingeben. Wenn der/die Veranstalter*in ein Profil im KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Veranstalter*innen, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Veranstalter*innen sind durch Kommas getrennt anzugeben.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		
 		<div class="focus-help locations">
-			<p>In diesem Feld können Sie eine Location eingeben. Wenn die Location mit einem Profil im SE-KulturNetz vertreten ist, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Locations, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden.</p>
+			<p>In diesem Feld können Sie eine Location eingeben. Wenn die Location mit einem Profil im KulturNetz vertreten ist, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Locations, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		
@@ -174,7 +174,7 @@
 		</div>
 		{% elseif help_key in ['event_add', 'event_edit'] %}
 		<div class="focus-help name">
-			<p>Der Name Ihrer Veranstaltung wird an verschiedenen Stellen auf den Seiten des SE-KulturNetz angezeigt.</p><p>Der Name sollte daher möglichst prägnant, aussagekräftig, jedoch nicht zu lang sein.</p>
+			<p>Der Name Ihrer Veranstaltung wird an verschiedenen Stellen auf den Seiten des KulturNetz angezeigt.</p><p>Der Name sollte daher möglichst prägnant, aussagekräftig, jedoch nicht zu lang sein.</p>
 		</div>
 		
 		<div class="focus-help eventcomment">
@@ -194,17 +194,17 @@
 		</div>
 		
 		<div class="focus-help artists">
-			<p>In diesem Feld können Sie einen oder mehrere Künstler*innen eingeben. Wenn der/die Künstler*in ein Profil im SE-KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Künstler*innen, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Künstler*innen sind durch Kommas getrennt anzugeben.</p>
+			<p>In diesem Feld können Sie einen oder mehrere Künstler*innen eingeben. Wenn der/die Künstler*in ein Profil im KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Künstler*innen, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Künstler*innen sind durch Kommas getrennt anzugeben.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		
 		<div class="focus-help hosts">
-			<p>In diesem Feld können Sie einen oder mehrere Veranstalter*innen eingeben. Wenn der/die Veranstalter*in ein Profil im SE-KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Veranstalter*innen, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Veranstalter*innen sind durch Kommas getrennt anzugeben.</p>
+			<p>In diesem Feld können Sie einen oder mehrere Veranstalter*innen eingeben. Wenn der/die Veranstalter*in ein Profil im KulturNetz besitzt, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Veranstalter*innen, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden. Mehrere Veranstalter*innen sind durch Kommas getrennt anzugeben.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		
 		<div class="focus-help locations">
-			<p>In diesem Feld können Sie eine Location eingeben. Wenn die Location mit einem Profil im SE-KulturNetz vertreten ist, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Locations, die nicht im SE-KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden.</p>
+			<p>In diesem Feld können Sie eine Location eingeben. Wenn die Location mit einem Profil im KulturNetz vertreten ist, wird es in der Liste unterhalb dieses Feldes angezeigt, wenn Sie die ersten Buchstaben des Namens eingeben. Das Profil kann dann durch Anklicken ausgewählt werden.</p><p>Das ausgewählte Profil wird später entsprechend im Event verlinkt. Locations, die nicht im KulturNetz eingetragen sind, können als Freitext in diesem Feld angegeben werden.</p>
 			<p>Vorschläge mit einem <i class="fa-solid fa-user"></i>-Symbol gehören zu Ihrem Benutzerkonto. Sofern ein Profil noch nicht freigeschaltet wurde, wird es zusätzlich mit dem <i class="fa-solid fa-eye-slash"></i>-Symbol dargestellt.</p>
 		</div>
 		

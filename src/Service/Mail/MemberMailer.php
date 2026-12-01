@@ -38,9 +38,9 @@ final class MemberMailer
     public const MESSAGE_TRANSPORT_FAILED = 'Die E-Mail konnte nicht gesendet werden. Details stehen im Systemlog.';
 
     private const SUBJECTS = [
-        'artists' => 'Ihr SE-KulturNetz Künstler:innenprofil wurde aktiviert',
-        'hosts' => 'Ihr SE-KulturNetz Veranstalter:innenprofil wurde aktiviert',
-        'locations' => 'Ihr SE-KulturNetz Locationprofil wurde aktiviert',
+        'artists' => 'Ihr KulturNetz Künstler:innenprofil wurde aktiviert',
+        'hosts' => 'Ihr KulturNetz Veranstalter:innenprofil wurde aktiviert',
+        'locations' => 'Ihr KulturNetz Locationprofil wurde aktiviert',
         'events' => 'Ihre Veranstaltung wurde überprüft',
         'sekevents' => 'Ihr SE-KulturTage Event wurde überprüft',
     ];
@@ -49,10 +49,10 @@ final class MemberMailer
      * Textbausteine je Typ: [Satz nach der Anrede, Einleitung des Links, Zusatz vor dem Gruß].
      */
     private const TEXTS = [
-        'artists' => ['Ihr Künstler:innenprofil im SE-KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
-        'hosts' => ['Ihr Veranstalter:innenprofil im SE-KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
-        'locations' => ['Ihr Locationprofil im SE-KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
-        'events' => ['Ihre Veranstaltung im SE-KulturNetz wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihre Veranstaltung über folgenden Link erreichen:', ''],
+        'artists' => ['Ihr Künstler:innenprofil im KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
+        'hosts' => ['Ihr Veranstalter:innenprofil im KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
+        'locations' => ['Ihr Locationprofil im KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
+        'events' => ['Ihre Veranstaltung im KulturNetz wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihre Veranstaltung über folgenden Link erreichen:', ''],
         'sekevents' => ['Ihr Event in den SE-KulturTagen wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihr Event über folgenden Link erreichen:', "Hinweis: Änderungen können ab sofort nur noch durch das SE-KulturTeam vorgenommen werden.\r\n\r\n"],
     ];
 
