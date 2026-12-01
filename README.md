@@ -37,7 +37,7 @@ contao/
   dca/                   Data Container der Bundle-Tabellen, tl_member, tl_page
   languages/{de,en}/     Sprachdateien
   templates/             Twig-Templates (.twig-root, siehe unten)
-public/                  Backend-Assets (CSS, Karte, Mitgliederinfo, Symbole), per assets:install unter bundles/contaokulturnetz/;
+public/                  Backend-Assets (CSS, Karte, Mitgliederinfo, Symbole) und neutrales Ersatzbild, per assets:install unter bundles/contaokulturnetz/;
                          manifest.json mit Versionsparametern (siehe Abschnitt Backend)
 src/
   ContaoKulturnetzBundle.php   AbstractBundle mit semantischer Konfiguration "kulturnetz"
@@ -119,6 +119,21 @@ kulturnetz:
         max_file_size: 0         # 0 = es gelten die PHP-Grenzen
         mime_types: [image/jpeg, image/png]
 ```
+
+### Parameter `kulturnetz.image.placeholder` (Ersatzbild)
+
+Profile und Veranstaltungen ohne Titelbild (oder mit fehlender Datei) zeigen ein Ersatzbild in derselben Bildgröße: in Listen, Detailansichten, Formularen, Vorschlagslisten und im PDF-Export der SE-KulturTage. Der Wert ist ein Symfony-Parameter (kein Teil der Konfiguration `kulturnetz`) und nennt den Pfad relativ zum öffentlichen Verzeichnis (`public/`), so wie er in der URL steht.
+
+```yaml
+# config/config.yaml der Website
+parameters:
+    # Standard: neutrales Motiv des Bundles (public/img/ersatzbild.jpg)
+    kulturnetz.image.placeholder: 'bundles/contaokulturnetz/img/ersatzbild.jpg'
+    # eigenes Motiv aus der Dateiverwaltung (der Ordner muss öffentlich sein)
+    # kulturnetz.image.placeholder: 'files/<ordner>/foto-folgt.jpg'
+```
+
+Liegt die Datei in der Dateiverwaltung, kommen Bildtitel und Alternativtext aus deren Metadaten. Ein leerer Wert schaltet das Ersatzbild ab: Die Bild-Services liefern dann kein Bild (Figure `null`, leere URL, im PDF kein Bild), die mitgelieferten Templates geben das `img`-Element aber weiter aus, nur ohne Bildquelle. Wer das Ersatzbild abschaltet, sollte die betroffenen Templates in der Website überschreiben. Nach einem Wechsel des Motivs den Bild-Cache leeren (`assets/images`).
 
 ### Umgebungsvariablen
 
@@ -203,7 +218,7 @@ Die Exporte verlangen eine Backend-Anmeldung (sonst Weiterleitung zur Anmeldung)
   PY
   ```
 
-  Die Datei ist abgeglichen (Stand 2026-11-22: alle sieben Einträge stimmen mit den Dateien überein).
+  Die Datei ist abgeglichen (Stand 2026-12-01: alle acht Einträge stimmen mit den Dateien überein).
 - **Beschriftungen und Masken:** Legenden und Felder der fünf Tabellen haben Texte in `contao/languages/{de,en}/` (keine Rohnamen), URL-Felder sind `varchar(1024)` mit `maxlength`, damit Contaos Kodierung beim Speichern nicht über die Spalte hinausläuft.
 - **Karte und Mitgliederinfo:** Twig-Templates unter `contao/templates/backend/`, Skripte und Stile unter `public/`, eingebunden über `contao.backend.custom_css` (`config/prepend/backend.yaml`). Leaflet kommt lokal aus dem Theme-Build der Website.
 - **Mitglieder:** Anmeldung per E-Mail-Adresse. `EventListener\Member\MailUsernameListener` setzt den Benutzernamen gleich der E-Mail-Adresse (Registrierung, Backend, Persönliche Daten); er ersetzt `terminal42/contao-mailusername`, das aus der Website entfernt ist. Die Beschriftung „E-Mail-Adresse“ des Login-Felds kommt aus `MSC.username` in den Sprachdateien des Bundles, die DCA-Einstellungen von `tl_member` (E-Mail eindeutig, Benutzername deaktiviert) aus `contao/dca/tl_member.php`.

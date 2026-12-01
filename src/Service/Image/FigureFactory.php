@@ -10,6 +10,7 @@ use Contao\CoreBundle\Image\Studio\Figure;
 use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\FilesModel;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Path;
 
 /**
  * Bilder der Profile und Veranstaltungen über das Contao Image Studio mit den
@@ -17,9 +18,12 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *
  * Ersetzt Helper\ImageHelper (resize(), avatarPath()). Sonderfälle wie bisher:
  *  - SVG-Dateien werden nicht skaliert, die Originaldatei wird ausgegeben.
- *  - Ohne Bild oder bei fehlender Datei wird auf Wunsch das Ersatzbild
- *    (Parameter kulturnetz.image.placeholder, heute
- *    files/se-kultur.de/img/logos/KulturNetz-Foto-folgt.jpg) in derselben Größe ausgegeben.
+ *  - Ohne Bild oder bei fehlender Datei wird auf Wunsch das Ersatzbild in
+ *    derselben Größe ausgegeben. Parameter kulturnetz.image.placeholder: Pfad
+ *    relativ zum öffentlichen Verzeichnis (contao.web_dir), wie er in der URL
+ *    steht; Standard ist das mitgelieferte neutrale Motiv
+ *    bundles/contaokulturnetz/img/ersatzbild.jpg. Ein leerer Wert schaltet das
+ *    Ersatzbild ab (createFigure() liefert dann null).
  *  - Metadaten (Titel, Alternativtext, Bildunterschrift = Copyright) kommen aus
  *    tl_files.meta in der Sprache "de", wie die Templates sie bisher gelesen haben.
  *
@@ -39,6 +43,8 @@ final class FigureFactory
         private readonly ContaoFramework $framework,
         #[Autowire(param: 'kulturnetz.image.placeholder')]
         private readonly string $placeholderPath,
+        #[Autowire(param: 'contao.web_dir')]
+        private readonly string $webDir,
     ) {
     }
 
@@ -59,18 +65,21 @@ final class FigureFactory
         }
 
         if (null === $figure && $usePlaceholder) {
-            $figure = $this->buildFigure($this->placeholderPath, $this->placeholderPath, $size);
+            $figure = $this->createPlaceholderFigure($size);
         }
 
         return $figure;
     }
 
     /**
-     * Figure des Ersatzbildes in einer benannten Größe.
+     * Figure des Ersatzbildes in einer benannten Größe; null ohne Ersatzbild
+     * (leerer Parameter oder fehlende Datei).
      */
     public function createPlaceholderFigure(ImageSize $size): Figure|null
     {
-        return $this->buildFigure($this->placeholderPath, $this->placeholderPath, $size);
+        $file = $this->getPlaceholderFile();
+
+        return null === $file ? null : $this->buildFigure($file, $file, $size);
     }
 
     /**
@@ -94,11 +103,34 @@ final class FigureFactory
     }
 
     /**
-     * Pfad des Ersatzbildes relativ zum Projektverzeichnis.
+     * Pfad des Ersatzbildes relativ zum öffentlichen Verzeichnis, wie konfiguriert
+     * (für URLs, z. B. Twig asset()); leer ohne Ersatzbild.
      */
     public function getPlaceholderPath(): string
     {
         return $this->placeholderPath;
+    }
+
+    /**
+     * Absoluter Dateipfad des Ersatzbildes; null bei leerem Parameter oder
+     * fehlender Datei.
+     *
+     * Symbolische Links im öffentlichen Verzeichnis (bundles/<name>,
+     * files/<ordner>) werden aufgelöst. So zeigt ein Pfad unter files/ auf die
+     * Datei in der Dateiverwaltung, und das Image Studio liest deren Metadaten
+     * wie bei einem Pfad relativ zum Projektverzeichnis.
+     */
+    public function getPlaceholderFile(): string|null
+    {
+        $path = trim($this->placeholderPath);
+
+        if ('' === $path) {
+            return null;
+        }
+
+        $file = realpath(Path::join($this->webDir, $path));
+
+        return false !== $file && is_file($file) ? $file : null;
     }
 
     private function buildFigure(FilesModel|string $resource, string $path, ImageSize $size): Figure|null

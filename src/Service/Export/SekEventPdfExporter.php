@@ -100,9 +100,17 @@ final class SekEventPdfExporter
 
     private function renderPdf(int $now, string $workDir): string
     {
+        // Das Ersatzbild kann außerhalb von files/ liegen (Standard: Motiv des
+        // Bundles unter bundles/contaokulturnetz/); nur diese eine Datei freigeben.
+        $placeholderFile = $this->figureFactory->getPlaceholderFile();
+
         $pdf = new Tcpdf('mm', true, true, true, '', null, [
             'allowedPaths' => [$this->fontPath()],
-            'markupAllowedPaths' => [Path::join($this->projectDir, 'files'), ...$this->imageProcessor->getReadablePaths($workDir)],
+            'markupAllowedPaths' => [
+                Path::join($this->projectDir, 'files'),
+                ...$this->imageProcessor->getReadablePaths($workDir),
+                ...(null === $placeholderFile ? [] : [$placeholderFile]),
+            ],
         ]);
 
         $pdf->setCreator('KulturNetz');
@@ -171,9 +179,12 @@ final class SekEventPdfExporter
             $links .= '<a href="'.$this->escape($image['originalUrl']).'">Original downloaden</a>';
         }
 
+        // Ohne Titelbild und ohne Ersatzbild (Parameter leer) entfällt das Bild.
+        $imageHtml = null === $image['file'] ? '' : '<img src="'.$this->escape($this->imageProcessor->prepare($image['file'], $this->printPixels(), $workDir)).'" width="'.self::IMAGE_SIZE.'" height="'.self::IMAGE_SIZE.'">';
+
         return '<table><tr>'
             .'<td width="33%">'
-            .'<img src="'.$this->escape($this->imageProcessor->prepare($image['file'], $this->printPixels(), $workDir)).'" width="'.self::IMAGE_SIZE.'" height="'.self::IMAGE_SIZE.'">'
+            .$imageHtml
             .'<h4>Bildtitel:</h4>'.$this->metaHtml($image['title']).'<br>'
             .'<h4>Copyright:</h4>'.$this->metaHtml($image['copyright']).'<br>'
             .'<br>'.$links.'<br><br>'
@@ -226,14 +237,15 @@ final class SekEventPdfExporter
     /**
      * Titelbild der Veranstaltung: Datei, Links und Metadaten (Bildtitel,
      * Copyright). Ohne Titelbild oder bei fehlender Datei das Ersatzbild, ohne
-     * Links und ohne Metadaten.
+     * Links und ohne Metadaten; "file" ist null, wenn auch kein Ersatzbild
+     * konfiguriert ist oder seine Datei fehlt.
      *
-     * @return array{file: string, url: string|null, originalUrl: string|null, title: string|null, copyright: string|null}
+     * @return array{file: string|null, url: string|null, originalUrl: string|null, title: string|null, copyright: string|null}
      */
     private function findImage(array $event): array
     {
         $placeholder = [
-            'file' => Path::join($this->projectDir, $this->figureFactory->getPlaceholderPath()),
+            'file' => $this->figureFactory->getPlaceholderFile(),
             'url' => null,
             'originalUrl' => null,
             'title' => null,

@@ -10,10 +10,13 @@
 # damit sie nicht von "_defaults" der Projektkonfiguration abhängt.
 
 parameters:
-    # Ersatzbild für Profile und Veranstaltungen ohne Titelbild (Pfad relativ zum
-    # Projektverzeichnis, bisher Standardwert von ImageHelper::avatarPath()). In der
-    # Projektkonfiguration überschreibbar.
-    kulturnetz.image.placeholder: 'files/se-kultur.de/img/logos/KulturNetz-Foto-folgt.jpg'
+    # Ersatzbild für Profile und Veranstaltungen ohne Titelbild: Pfad relativ zum
+    # öffentlichen Verzeichnis (public), wie er in der URL steht. Standard ist das
+    # neutrale Motiv des Bundles (public/img/ersatzbild.jpg, per assets:install
+    # unter bundles/contaokulturnetz/). Die Website setzt ihr eigenes Motiv unter
+    # parameters in config/config.yaml, z. B. 'files/<ordner>/foto-folgt.jpg'
+    # (Ordner in der Dateiverwaltung öffentlich). Leer = kein Ersatzbild.
+    kulturnetz.image.placeholder: 'bundles/contaokulturnetz/img/ersatzbild.jpg'
 
 contao:
     image:

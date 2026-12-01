@@ -44,7 +44,8 @@ final class MediaTwigFunctions
             'max_file_size' => $this->validator->getMaxFileSize(),
             'max_file_size_label' => $this->validator->getMaxFileSizeLabel(),
             'files_base' => $basePath,
-            'placeholder_src' => $basePath.ltrim($this->placeholderPath, '/'),
+            // Leer ohne Ersatzbild (Parameter leer), sonst Pfad ab der Wurzel der Website
+            'placeholder_src' => '' === trim($this->placeholderPath) ? '' : $basePath.ltrim(trim($this->placeholderPath), '/'),
         ];
     }
 }

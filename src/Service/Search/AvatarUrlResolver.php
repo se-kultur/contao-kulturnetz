@@ -12,7 +12,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Bildadresse der Titelbilder in den Vorschlagslisten.
  *
  * Wie bisher die Originaldatei aus tl_files bzw. das Ersatzbild (Parameter
- * kulturnetz.image.placeholder), aber als Pfad ab der Wurzel der Website
+ * kulturnetz.image.placeholder, Pfad relativ zum öffentlichen Verzeichnis; leer
+ * = kein Ersatzbild), aber als Pfad ab der Wurzel der Website
  * ("/files/..." statt "files/..."), damit die Adresse auch ohne <base>-Tag und auf
  * Unterseiten (z. B. /event-bearbeiten/<alias>.html) stimmt. Alle Bilder einer
  * Liste werden mit einer Abfrage geladen (bisher eine Abfrage je Treffer). UUIDs
@@ -53,12 +54,17 @@ final class AvatarUrlResolver
 
     /**
      * Adresse eines Dateipfads ab der Wurzel der Website, ohne Datei das Ersatzbild.
+     * Leer, wenn es weder Datei noch Ersatzbild gibt.
      *
      * @param string $basePath Basis-Pfad des Requests (Request::getBasePath(), meist leer)
      */
     public function toUrl(string|null $path, string $basePath = ''): string
     {
-        $path = null === $path || '' === $path ? $this->placeholderPath : $path;
+        $path = null === $path || '' === $path ? trim($this->placeholderPath) : $path;
+
+        if ('' === $path) {
+            return '';
+        }
 
         return $basePath.'/'.implode('/', array_map(rawurlencode(...), explode('/', ltrim($path, '/'))));
     }
