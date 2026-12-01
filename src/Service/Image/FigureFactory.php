@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  - SVG-Dateien werden nicht skaliert, die Originaldatei wird ausgegeben.
  *  - Ohne Bild oder bei fehlender Datei wird auf Wunsch das Ersatzbild
  *    (Parameter kulturnetz.image.placeholder, heute
- *    files/se-kultur.de/img/noavatar.jpg) in derselben Größe ausgegeben.
+ *    files/se-kultur.de/img/logos/KulturNetz-Foto-folgt.jpg) in derselben Größe ausgegeben.
  *  - Metadaten (Titel, Alternativtext, Bildunterschrift = Copyright) kommen aus
  *    tl_files.meta in der Sprache "de", wie die Templates sie bisher gelesen haben.
  *
