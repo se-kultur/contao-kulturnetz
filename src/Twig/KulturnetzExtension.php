@@ -129,14 +129,15 @@ final class KulturnetzExtension
     }
 
     /**
-     * Sparten bzw. Zielgruppen wie bisher in den Templates:
-     * trim(strtoupper(str_replace(',', ' | ', $wert))). strtoupper() wandelt wie
-     * bisher nur ASCII-Buchstaben um.
+     * Sparten bzw. Zielgruppen wie bisher in den Templates: Kommas werden zu
+     * " | ", der Text in Großbuchstaben. mb_strtoupper() wandelt auch Umlaute um
+     * ("FÜR ERWACHSENE"; das frühere strtoupper() ließ nur ASCII-Buchstaben groß
+     * werden und ergab "FüR ERWACHSENE"). Ein "ß" wird dabei zu "SS".
      */
     #[AsTwigFilter('kulturnetz_sparten')]
     public function sparten(string|null $value): string
     {
-        return trim(strtoupper(str_replace(',', ' | ', (string) $value)));
+        return trim(mb_strtoupper(str_replace(',', ' | ', (string) $value), 'UTF-8'));
     }
 
     /**
