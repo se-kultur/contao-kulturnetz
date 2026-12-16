@@ -9,20 +9,11 @@
  #   member_id   angemeldetes Mitglied
  #   upcoming    Kacheln kommender Veranstaltungen ({event, image})
  #   past        Kacheln vergangener Veranstaltungen ({event, image})
- #   add_tile    Kachel "Neue Veranstaltung erstellen" anzeigen
+ #   add_tile    Kachel "Neue Veranstaltung erstellen" anzeigen; im Veranstaltungskalender
+ #               steht sie vor allen Veranstaltungen, bei den SE-KulturTagen am Ende der Liste
  #}
-<div class="artists-list mb-4">
-	{% for card in upcoming %}
-	{{ include('@Contao/kulturnetz/event/_card_list.html.twig', {event: card.event, image: card.image, event_type: event_type, member_id: member_id, past: false}, with_context: false) }}
-	{% endfor %}
-
-	{% if past is not empty %}
-	<h6 class="mt-4">Vergangene Veranstaltungen</h6>
-	{% for card in past %}
-	{{ include('@Contao/kulturnetz/event/_card_list.html.twig', {event: card.event, image: card.image, event_type: event_type, member_id: member_id, past: true}, with_context: false) }}
-	{% endfor %}
-	{% endif %}
-
+{% set tile_first = 'events' == event_type %}
+{% set tile %}
 	{% if add_tile %}
 	{% set add_href = kulturnetz_page_url(event_type ~ '.add') %}
 	<div class="artist highlight">
@@ -46,4 +37,20 @@
 		</div>
 	</div>
 	{% endif %}
+{% endset %}
+<div class="artists-list mb-4">
+	{% if tile_first %}{{ tile }}{% endif %}
+
+	{% for card in upcoming %}
+	{{ include('@Contao/kulturnetz/event/_card_list.html.twig', {event: card.event, image: card.image, event_type: event_type, member_id: member_id, past: false}, with_context: false) }}
+	{% endfor %}
+
+	{% if past is not empty %}
+	<h6 class="mt-4">Vergangene Veranstaltungen</h6>
+	{% for card in past %}
+	{{ include('@Contao/kulturnetz/event/_card_list.html.twig', {event: card.event, image: card.image, event_type: event_type, member_id: member_id, past: true}, with_context: false) }}
+	{% endfor %}
+	{% endif %}
+
+	{% if not tile_first %}{{ tile }}{% endif %}
 </div>
