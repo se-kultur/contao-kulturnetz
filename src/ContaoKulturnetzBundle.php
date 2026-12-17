@@ -125,7 +125,7 @@ final class ContaoKulturnetzBundle extends AbstractBundle
             ->arrayNode('kulturrouten')
                 ->addDefaultsIfNotSet()
                 ->children()
-                    ->scalarNode('url')->info('Ziel des KulturRouten-Hinweises, der Anker #route<Nummer> wird angehängt.')->defaultValue('https://se-kultur.de/kulturrouten.html')->cannotBeEmpty()->end()
+                    ->scalarNode('url')->info('Ziel des KulturRouten-Hinweises, der Anker #route<Nummer> wird angehängt.')->defaultValue('https://vjka-kulturprojekte.de/kulturrouten.html')->cannotBeEmpty()->end()
                     ->arrayNode('events')
                         ->info('Veranstaltungs-ID (tl_sekevents) => Nummer der KulturRoute.')
                         ->useAttributeAsKey('id')
@@ -142,10 +142,10 @@ final class ContaoKulturnetzBundle extends AbstractBundle
             ->arrayNode('mail')
                 ->addDefaultsIfNotSet()
                 ->children()
-                    ->scalarNode('sender_address')->defaultValue('noreply@se-kultur.de')->cannotBeEmpty()->end()
+                    ->scalarNode('sender_address')->defaultValue('noreply@vjka-kulturprojekte.de')->cannotBeEmpty()->end()
                     ->scalarNode('sender_name')->defaultValue('SE-Kultur.de')->end()
                     ->scalarNode('editorial_recipient')
-                        ->info('Empfänger der Redaktionsmails; Standard aus der Umgebungsvariable KULTURNETZ_MAIL_EDITORIAL_RECIPIENT, sonst info@se-kultur.de.')
+                        ->info('Empfänger der Redaktionsmails; Standard aus der Umgebungsvariable KULTURNETZ_MAIL_EDITORIAL_RECIPIENT, sonst info@vjka-kulturprojekte.de.')
                         ->defaultValue('%env(KULTURNETZ_MAIL_EDITORIAL_RECIPIENT)%')
                         ->cannotBeEmpty()
                     ->end()
@@ -226,10 +226,10 @@ final class ContaoKulturnetzBundle extends AbstractBundle
      */
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
-        // Standardwerte der Umgebungsvariablen: Redaktionsempfänger wie bisher,
-        // Blindkopie leer. Persönliche Adressen gehören nur in die .env.local.
+        // Standardwerte der Umgebungsvariablen: Redaktionsempfänger ist das allgemeine
+        // Postfach der Hauptdomain, Blindkopie leer. Persönliche Adressen gehören nur in die .env.local.
         $container->parameters()
-            ->set('env(KULTURNETZ_MAIL_EDITORIAL_RECIPIENT)', 'info@se-kultur.de')
+            ->set('env(KULTURNETZ_MAIL_EDITORIAL_RECIPIENT)', 'info@vjka-kulturprojekte.de')
             ->set('env(KULTURNETZ_MAIL_EDITORIAL_BCC)', '')
             ->set('kulturnetz.config', $config)
             ->set('kulturnetz.asset_package', $config['asset_package'])

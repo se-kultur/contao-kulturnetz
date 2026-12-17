@@ -106,11 +106,11 @@ kulturnetz:
         festival_month: 9        # Monat der SE-KulturTage (1 bis 12), begrenzt die Terminauswahl im Anmeldeformular
     sample_profiles: { artists: 17, hosts: 7, locations: 16 }
     kulturrouten:
-        url: 'https://se-kultur.de/kulturrouten.html'
+        url: 'https://vjka-kulturprojekte.de/kulturrouten.html'
         events: { 83: 1, 65: 1 }   # Veranstaltungs-ID (tl_sekevents) => Nummer der KulturRoute
     asset_package: se_kultur_theme
     mail:
-        sender_address: noreply@se-kultur.de
+        sender_address: noreply@vjka-kulturprojekte.de
         sender_name: SE-Kultur.de
         editorial_recipient: '%env(KULTURNETZ_MAIL_EDITORIAL_RECIPIENT)%'
         editorial_recipient_name: SE-Kultur.de Admin
@@ -140,7 +140,7 @@ Liegt die Datei in der Dateiverwaltung, kommen Bildtitel und Alternativtext aus 
 | Variable | Wirkung | Standard |
 | --- | --- | --- |
 | `MAILER_DSN` | Versand aller Mails (Symfony Mailer): Redaktionsmails, Freischaltungsmails, Registrierung | ohne Wert kein funktionierender Versand; lokal und auf Staging `null://null` |
-| `KULTURNETZ_MAIL_EDITORIAL_RECIPIENT` | Empfänger der Redaktionsmail bei neuen Profilen und Veranstaltungen | `info@se-kultur.de`; ein leerer Wert schaltet die Redaktionsmail ab |
+| `KULTURNETZ_MAIL_EDITORIAL_RECIPIENT` | Empfänger der Redaktionsmail bei neuen Profilen und Veranstaltungen | `info@vjka-kulturprojekte.de`; ein leerer Wert schaltet die Redaktionsmail ab |
 | `KULTURNETZ_MAIL_EDITORIAL_BCC` | Blindkopien der Redaktionsmail, mehrere Adressen mit Komma | leer |
 
 Persönliche Adressen gehören nur in die `.env.local` der jeweiligen Instanz, nie in den Code.
