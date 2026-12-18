@@ -37,6 +37,12 @@ final class MemberMailer
 
     public const MESSAGE_TRANSPORT_FAILED = 'Die E-Mail konnte nicht gesendet werden. Details stehen im Systemlog.';
 
+    /**
+     * Absenderzeile unter dem Gruß, wie in den Mails der Module Registrierung und
+     * Passwort vergessen (Redaktionstexte, Stand Dezember 2026).
+     */
+    private const SIGNATURE = 'Ihr Team der VJKA Kulturprojekte';
+
     private const SUBJECTS = [
         'artists' => 'Ihr KulturNetz Künstler:innenprofil wurde aktiviert',
         'hosts' => 'Ihr KulturNetz Veranstalter:innenprofil wurde aktiviert',
@@ -53,7 +59,7 @@ final class MemberMailer
         'hosts' => ['Ihr Veranstalter:innenprofil im KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
         'locations' => ['Ihr Locationprofil im KulturNetz wurde aktiviert - herzlichen Glückwunsch!', 'Es ist nun über unsere Webseite öffentlich erreichbar:', ''],
         'events' => ['Ihre Veranstaltung im KulturNetz wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihre Veranstaltung über folgenden Link erreichen:', ''],
-        'sekevents' => ['Ihr Event in den SE-KulturTagen wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihr Event über folgenden Link erreichen:', "Hinweis: Änderungen können ab sofort nur noch durch das SE-KulturTeam vorgenommen werden.\r\n\r\n"],
+        'sekevents' => ['Ihr Event in den SE-KulturTagen wurde überprüft und freigeschaltet - herzlichen Glückwunsch!', 'Sie können Ihr Event über folgenden Link erreichen:', "Hinweis: Änderungen können ab sofort nur noch durch das Team der VJKA Kulturprojekte vorgenommen werden.\r\n\r\n"],
     ];
 
     public function __construct(
@@ -92,7 +98,7 @@ final class MemberMailer
             .$sentence."\r\n\r\n"
             .$linkIntro."\r\n".$url."\r\n\r\n"
             .$note
-            ."Liebe Grüße\r\nIhr SE-KulturTeam";
+            ."Liebe Grüße\r\n".self::SIGNATURE;
     }
 
     /**
